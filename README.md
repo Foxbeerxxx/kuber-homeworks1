@@ -143,84 +143,43 @@ microk8s kubectl -n kube-system port-forward svc/kubernetes-dashboard 10443:443
 
 https://127.0.0.1:10443
 ```
+![1](https://github.com/Foxbeerxxx/kuber-homeworks1/blob/main/img/img1.png)
 
 
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
+4. `Установка kubectl:`
+```
+curl -LO "https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl"
+chmod +x ./kubectl
+sudo mv ./kubectl /usr/local/bin/kubectl
 
+Автодополнение:
 
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота 1](ссылка на скриншот 1)`
-
-
----
-
-### Задание 2
-
-`Приведите ответ в свободной форме........`
-
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
+source <(kubectl completion bash)
+echo "source <(kubectl completion bash)" >> ~/.bashrc
 
 ```
-Поле для вставки кода...
-....
-....
-....
-....
+5. `Подключение kubectl к MicroK8s:`
+```
+microk8s config > ~/.kube/config
+kubectl cluster-info
 ```
 
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота 2](ссылка на скриншот 2)`
-
-
----
-
-### Задание 3
-
-`Приведите ответ в свободной форме........`
-
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
+6. `Пробуем запускаться , генерируем токен и вставляем`
 ```
-Поле для вставки кода...
-....
-....
-....
-....
+microk8s kubectl -n kube-system port-forward svc/kubernetes-dashboard 10443:443
+
+В браузере
+https://127.0.0.1:10443
 ```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
-
-### Задание 4
-
-`Приведите ответ в свободной форме........`
-
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
+7. `Создание serviceaccount и токена для Dashboard`
 ```
-Поле для вставки кода...
-....
-....
-....
-....
-```
+kubectl -n kube-system create serviceaccount admin-user
+kubectl create clusterrolebinding admin-user-binding \
+  --clusterrole=cluster-admin --serviceaccount=kube-system:admin-user
+kubectl -n kube-system create token admin-user
 
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
+
+мой токен 
+eyJhbGciOiJSUzI1NiIsImtpZCI6IjA2R2pBdHNaeXNacDdfbXl3SHU3NmJfUU9hb3EzS3Eta2JDQXF3TFk0TWcifQ.eyJhdWQiOlsiaHR0cHM6Ly9rdWJlcm5ldGVzLmRlZmF1bHQuc3ZjIl0sImV4cCI6MTc1NzI4MDgzNiwiaWF0IjoxNzU3Mjc3MjM2LCJpc3MiOiJodHRwczovL2t1YmVybmV0ZXMuZGVmYXVsdC5zdmMiLCJqdGkiOiJmNGYzYTVhMC04Y2QzLTRjMzYtYjQ4ZS01MmIzODAwYzBhOTIiLCJrdWJlcm5ldGVzLmlvIjp7Im5hbWVzcGFjZSI6Imt1YmUtc3lzdGVtIiwic2VydmljZWFjY291bnQiOnsibmFtZSI6ImFkbWluLXVzZXIiLCJ1aWQiOiJiNzc0NDM2ZC0xMzQxLTQ2NDItODVkMC03MzM5YTUyZjc5MWUifX0sIm5iZiI6MTc1NzI3NzIzNiwic3ViIjoic3lzdGVtOnNlcnZpY2VhY2NvdW50Omt1YmUtc3lzdGVtOmFkbWluLXVzZXIifQ.HvJSdV_E8UsQxigljk-dGqvl0JR6SvjDbMhEfMbrEN8sWBAbXK52FXBMO-86swinTdrSyx4MDV2M977EW-5lY4PUhQm1n0Rff4ulQDEdksaC9798cuMLQgSLOPkAr7cxQFpb1bxMeqi5zt1imLyQxfewHIfBB-r6p7f1Jsx79YNqpobKHQGxeODujglP-4wJ1TbmVa0zFu3YxObm5jpkh6lDvHbqXgdbAtrNXIANz3QMHimIoZ-OkdkWX2c8MwrZNSv3fqRk0eHNQ5pix0ejr-H07dweSwEqMg5k8BeKA3DlrWrb0vt-NLM_I12GOhG-PfWjhWINI5obAJYCjVN_QA
+```
+![2](https://github.com/Foxbeerxxx/kuber-homeworks1/blob/main/img/img2.png)
